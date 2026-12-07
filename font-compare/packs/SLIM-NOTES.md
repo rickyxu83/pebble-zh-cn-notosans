@@ -1,6 +1,6 @@
 # 瘦身语言包说明（中间档 / 极致档）
 
-> 本文先记录 `langpack-slim-middle` 试点包（Noto Sans SC Medium 中间档），矩阵批量完成后更新为三字体 × 三档完整对照表。
+> 本文记录 `langpack-slim-middle` 试点包（Noto Sans SC Medium 中间档）与 `langpack-slim-matrix` 批量产物（三字体 × 中间/极致档），含完整对照表。
 
 ## 切法定义
 
@@ -78,9 +78,52 @@
   - 中间档全槽位 + 通知场景：`font-compare/slim-noto-mid-preview.png`（Slot 08/09 大字场景、Slot 07 粗体场景可见；Slot 19 显示通配符方框为预期）
   - 完全版同场景对照：`font-compare/full-nmed2-preview.png`
 
-## 待办（langpack-slim-matrix）
+## 矩阵批量（langpack-slim-matrix）：三字体 × 三档
 
-- [ ] Noto Medium 极致档（11-nm-ext）
-- [ ] 未来荧黑 Glow Sans SC Medium 中间档（11-gl-mid）/ 极致档（11-gl-ext）
-- [ ] 资源圆体 Resource Han Rounded Medium 中间档（11-rh-mid）/ 极致档（11-rh-ext）
-- [ ] 三字体 × 三档体积对照汇总表
+流水线：`scripts/build_slim_pbl.py --tier mid|extreme`。所有瘦身包的留存槽位、去重槽位与 12 字小字体均与其完全版基座**逐字节一致**（valign 校准原样继承，未重新烘焙）；译文表 955 条原样；版本后缀规则 `11-<字体码>-<mid|ext>`（字体码 nm=Noto Medium、gl=Glow Medium、rh=RHR Medium，受固件 10 字节缓冲区限制）。
+
+### 三字体 × 三档体积对照表（字节 / MiB，括号内为相对完全版降幅）
+
+| 字体 | 完全版 | 中间档（mid） | 极致档（extreme） |
+| --- | ---: | ---: | ---: |
+| 思源黑体 Noto Sans SC Medium | 6,357,312 B（6.06 MiB） | **2,607,602 B（2.49 MiB，-59.0%）** | **1,370,374 B（1.31 MiB，-78.4%）** |
+| 未来荧黑 Glow Sans SC Medium | 5,904,248 B（5.63 MiB） | **2,434,614 B（2.32 MiB，-58.8%）** | **1,274,774 B（1.22 MiB，-78.4%）** |
+| 资源圆体 Resource Han Rounded CN Medium | 6,021,292 B（5.74 MiB） | **2,466,576 B（2.35 MiB，-59.0%）** | **1,291,296 B（1.23 MiB，-78.6%）** |
+
+> 参照：官方 zh_CN 包 1,133,437 B（lp.rebble.io 现行版实测）。极致档已接近官方包体积，但字形多 13%、译文表 955 条完整、13/16/19 三档均为 10,398 字形全覆盖。
+
+### 6 个瘦身包明细
+
+| 文件 | 档位 | 包内版本号 / Name | 体积 | SHA-256 |
+| --- | --- | --- | ---: | --- |
+| `zh_CN-slim-noto-mid.pbl` | 中间 | `11-nm-mid` / `简体中文 (Noto Mid)` | 2,607,602 B | `50bb8fa4d7e9f2e972200cec70fd808231fbefcae568d9977104a737b78deea3` |
+| `zh_CN-slim-noto-extreme.pbl` | 极致 | `11-nm-ext` / `简体中文 (Noto Ext)` | 1,370,374 B | `f97ba6a536eb6781de313907486dcee3395fee48216a35f370b189e12491fa82` |
+| `zh_CN-slim-glow-mid.pbl` | 中间 | `11-gl-mid` / `简体中文 (Glow Mid)` | 2,434,614 B | `1c5d2810b07966d1480179d1f9089c9a25aa1432c5a374dbc8e8c80118d10a69` |
+| `zh_CN-slim-glow-extreme.pbl` | 极致 | `11-gl-ext` / `简体中文 (Glow Ext)` | 1,274,774 B | `83b8f4bdbc245a61c57f31b596e73949ee19b0c447061b6c40709e9657dda7f3` |
+| `zh_CN-slim-rhr-mid.pbl` | 中间 | `11-rh-mid` / `简体中文 (RHR Mid)` | 2,466,576 B | `677cac38c0317c90258b1fb812fb9afcc2bdb0009f0774215a4b3e957d196bf2` |
+| `zh_CN-slim-rhr-extreme.pbl` | 极致 | `11-rh-ext` / `简体中文 (RHR Ext)` | 1,291,296 B | `7e873849d1629d04f616da6d12e6de743622a09b626231037c159aff266ff81e` |
+
+### 极致档逐槽映射（三字体同构，仅字节数不同；以 Noto 为例）
+
+| Slot | 固件槽位 | 中间档 | 极致档 |
+| --- | --- | --- | --- |
+| 02 | GOTHIC_14 (13px) | 原生常规 | 原生常规 |
+| 03 | GOTHIC_14_BOLD | 去重→02 | 去重→02 |
+| 04 | GOTHIC_18 (16px) | 原生常规 | 原生常规 |
+| 05 | GOTHIC_18_BOLD | 去重→04 | 去重→04 |
+| 06 | GOTHIC_24 (19px) | 原生常规 | 原生常规 |
+| 07 | GOTHIC_24_BOLD | **原生粗体（唯一真粗体）** | 去重→06 |
+| 08 | GOTHIC_28 (22px) | 原生常规 | 去重→06 |
+| 09 | GOTHIC_28_BOLD | 去重→08 | 去重→06 |
+| 10 | GOTHIC_36 (26px) | 去重→08 | 去重→06 |
+| 11 | GOTHIC_36_BOLD | 去重→08 | 去重→06 |
+| 19 | ROBOTO_CONDENSED_21 (18px) | 12 字小字体 | 12 字小字体 |
+| 01 | STRINGS (.mo) | 原样 955 条 | 原样 955 条 |
+
+### 校验与产物
+
+- 6 包全部通过 `scripts/verify_pbl.py`（ALL CHECKS PASSED：pbpack CRC、MO 956/956 PJW 命中、小字体子集规则、MO 字符 100% 覆盖）。
+- 字节级复核：6 包的原生槽 / 去重槽 / 12 字小字体均与对应完全版基座逐字节一致（脚本断言全过）。
+- 每包全槽位渲染预览（PBF 实渲，含去重顶替效果与 Slot 19 通配符预期表现）：`font-compare/slim-{noto,glow,rhr}-{mid,extreme}-preview.png`。
+- 主字体说明：派发时用户尚未选定最终字体，本批按简报约定以 Noto Medium 为中间档试点主字体（与 11-nmed2 同内容）；Glow / RHR 两族为其完全版基座的同款切法。
+- 真机/模拟器实拍留待后续；已知取舍：极致档无真粗体、22/26 大字用 19 档顶替（大字略小）；中间档保留 19 档真粗体、22 档原生大字。

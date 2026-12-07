@@ -146,6 +146,24 @@ The official zh_CN_1 pack (1,191,464 B) ships only 3 fonts (14/17/19 px), no tru
 Both sides use the same uncompressed `.pbf` format — per-glyph cost at the 19 px size is 52.1 B (official) vs 51.9 B (ours), essentially identical. The size difference is multiplication: glyph count × sizes × weights, plus the translation catalog. The official pack trims every dimension (13% fewer glyphs, only 3 sizes, no bold, no translations); ours maxes every dimension. Slimming via size-dedup is possible, but the cost is soft-looking large text and no true bold — a trade-off we explicitly chose not to make for 32 MB Flash hardware.
 
 
+### 瘦身测试档（中间 / 极致）/ Slim tiers (mid / extreme)
+
+上面说到「想要小可以减档去重」——为验证这条路的实际收益与代价，每款字体另出两档瘦身测试包（同规格 10,398 字形 / 955 译文不减、valign 校准原样继承、去重方式与官方包同为 pbpack 表共享字节段）：
+
+- **中间档（mid）**：原生保留 13/16/19/22 四档常规体 + 19 档真粗体；26 档常规/粗体去重顶替为 22 档；13/16/22 粗体去重顶替为同档常规体。
+- **极致档（extreme）**：原生只留 13/16/19 三档常规体；22/26 去重顶替为 19 档；全部粗体槽去重为同档常规体（无真粗体）。
+- 两档的 18px 槽（Slot 19）均瘦身为官方同款 12 字小字体（`一二三四六七八九十月` + `…` + 通配符；官方包实测同样不含「五」，「五月」在官方包同样显示通配符）。这是全包风险最高的一处改动：该槽用于系统菜单等 ROBOTO_CONDENSED_21 场景的非拉丁字符回退，瘦身后其余字符均显示为 `▯`，请试用时留意。
+
+| 字体 | 完全版 | 中间档（-mid） | 极致档（-ext） |
+| --- | ---: | ---: | ---: |
+| 思源黑体 Medium | 6,357,312 B | 2,607,602 B（-59.0%） | 1,370,374 B（-78.4%） |
+| 未来荧黑 Medium | 5,904,248 B | 2,434,614 B（-58.8%） | 1,274,774 B（-78.4%） |
+| 资源圆体 Medium | 6,021,292 B | 2,466,576 B（-59.0%） | 1,291,296 B（-78.6%） |
+
+取舍如实写明：**中间档**省约 59%，代价是 26 档大字用 22 档顶替（通知详情等最大字号略小）、13/16/22 档无真粗体；**极致档**省约 78%（体积已接近官方包，但字形多 13%、译文完整），代价是大字号统一用 19 档顶替、完全无真粗体。瘦身包均从 [v11-fonts](../../releases/tag/v11-fonts) 同一发布页下载（文件名 `zh_CN-slim-*`，包内版本号 `11-nm/gl/rh-mid/ext`），逐槽映射与 SHA-256 见 [`font-compare/packs/SLIM-NOTES.md`](font-compare/packs/SLIM-NOTES.md)。
+
+To quantify the size-vs-quality trade-off, each font also ships in two slim test tiers (same 10,398-glyph / 955-translation spec, valign calibration inherited byte-for-byte, dedup via pbpack offset sharing exactly like the official pack): **mid** keeps 13/16/19/22 px regular + 19 px true bold (26 px dedups to 22, other bolds to same-size regular) at ~59% smaller; **extreme** keeps only 13/16/19 px regular (22/26 dedup to 19, no true bold at all) at ~78% smaller — nearly official-pack size, but with 13% more glyphs and the full translation catalog. In both tiers the 18 px slot (ROBOTO_CONDENSED_21) becomes the official-style 12-glyph small font, so non-covered characters there render as `▯` boxes — the highest-risk change, please watch for it during testing. Download from the same [v11-fonts release](../../releases/tag/v11-fonts) (`zh_CN-slim-*` files); slot mapping and checksums in [`font-compare/packs/SLIM-NOTES.md`](font-compare/packs/SLIM-NOTES.md).
+
 ## 安装与硬件兼容
 
 - **适用机型**：推荐 Pebble Time 2（Obelix）/ Pebble Round 2（Getafix）等配备 32 MB Flash 的新款机型。语言包体积约 **6.0 MiB（6.28 MB）**，Flash 空间较小的老款 Pebble 机型可能无法安装。
