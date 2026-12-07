@@ -38,6 +38,14 @@
 | **中间档（-59%）** | 13/16/19/22 四档常规 + 19 档真粗体 | 26 档大字用 22 档顶替（最大字号略小）；13/16/22 档无真粗体；约 2.3–2.5 MiB |
 | **极致档（-78%）** | 13/16/19 三档常规 | 22/26 大字用 19 档顶替；完全无真粗体；约 1.2–1.3 MiB |
 
+中间档效果预览（左起：思源黑体 / 未来荧黑 / 资源圆体）：
+
+<p>
+  <img src="font-compare/slim-noto-mid-preview.png" alt="思源黑体中间档预览" width="270">
+  <img src="font-compare/slim-glow-mid-preview.png" alt="未来荧黑中间档预览" width="270">
+  <img src="font-compare/slim-rhr-mid-preview.png" alt="资源圆体中间档预览" width="270">
+</p>
+
 **共同取舍（中间档与极致档）**：18 号槽（Slot 19，系统菜单等 ROBOTO_CONDENSED_21 场景的中文回退）瘦身为 **12 字小字体**（`一二三四六七八九十月` + `…` + 通配符；不含「五」，「五月」将显示通配符）。该槽其余字符将显示为 `▯`，这是瘦身档风险最高的一处改动，试用时请留意实际出现频次。逐槽映射与校验记录见 [`font-compare/packs/SLIM-NOTES.md`](font-compare/packs/SLIM-NOTES.md)。
 
 
