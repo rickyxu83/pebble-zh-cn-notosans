@@ -273,8 +273,12 @@ def main() -> int:
         info = parse_pbf(chunk)
         if font_cps is None:
             font_cps = info["codepoints"]
-        else:
-            assert info["codepoints"] == font_cps, f"Slot {fid} codepoint set differs from Slot 2"
+        elif info["codepoints"] != font_cps:
+            # Slim packs may carry a deliberately reduced subset font (e.g. slot 19
+            # small month-name font). It must be a subset of the full font set.
+            assert info["codepoints"] <= font_cps, f"Slot {fid} codepoints not a subset of Slot 2"
+            assert len(info["codepoints"]) < len(font_cps), f"Slot {fid} codepoint set differs from Slot 2"
+            print(f"  [OK] Slot {fid:2d} reduced subset font: {len(info['codepoints'])} glyphs (subset of {len(font_cps)})")
         label = SLOT_NAMES.get(fid, f"SLOT_{fid}")
         print(f"  [OK] Slot {fid:2d} ({label:19s}): {len(chunk):7,} B, max_h={info['max_h']:2d}, glyphs={info['num_glyphs']}")
 

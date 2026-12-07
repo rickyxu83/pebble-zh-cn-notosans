@@ -31,6 +31,10 @@ Current version: **v11** — download `pebble-zh-CN-notosans-v11.pbl` from [Rele
 - 100% of the non-emoji Chinese and punctuation characters used in the translations are covered by the 11 font slots
 - Verified displaying correctly on a real Pebble Time 2
 
+## Font variant packs (calibrated)
+
+Three SIL OFL 1.1 Heiti-family variant packs — Noto Sans SC Medium, Glow Sans SC Medium, Resource Han Rounded CN Medium — built to the same spec as v11 with calibrated vertical alignment are available from [Releases](../../releases/tag/v11-fonts). Full bilingual details (font introductions, comparison screenshots, differences from the official zh_CN_1 pack, size breakdown, checksums) are in the section「三款开源黑体测试包（v11 校准版）」below.
+
 ## Installation & hardware compatibility
 
 - **Compatible models**: models with 32 MB flash are recommended, such as Pebble Time 2 (Obelix) / Pebble Round 2 (Getafix). The pack is about **6.0 MiB (6.28 MB)**; older Pebble models with smaller flash may not be able to install it.
@@ -77,6 +81,8 @@ python3 scripts/verify_pbl.py dist/pebble-zh-CN-notosans-v11.pbl
 ![预览](preview-zh.png)
 
 > **制作方式**：本项目是一个 *Vibe Coding* 作品——维护者本人不写代码，翻译、脚本与打包均由 AI 编程助手在其指导下完成，每个版本都在 Pebble Time 2 真机上验证。
+>
+> 预览图已更新为**垂直对齐校准版**（思源黑体 Medium · 11-nmed2）渲染；旧版未校准渲染截图已退役。
 
 ## 字体
 
@@ -99,6 +105,47 @@ python3 scripts/verify_pbl.py dist/pebble-zh-CN-notosans-v11.pbl
 - 全部译文中的非 Emoji 中文与标点字符 100% 命中 11 个字体槽
 - 已在 Pebble Time 2 真机验证显示正常
 
+## 三款开源黑体测试包（v11 校准版）/ Three open-source Heiti packs (calibrated)
+
+在 v11 基础上，按同一规格（955 条译文、10,398 字形全覆盖、valign 垂直对齐校准，混排视觉中心偏差 ≤0.5 px）推出三款 SIL OFL 1.1 开源黑体字体包，均为 **Medium 字重**，可从 [Releases](../../releases/tag/v11-fonts) 下载：
+
+| 字体 | 文件 | 大小 | 包内版本号 | SHA-256 |
+| --- | --- | ---: | --- | --- |
+| 思源黑体 Medium（Noto Sans SC Medium） | [`zh_CN-fonttest-noto-medium-v2.pbl`](../../releases/download/v11-fonts/zh_CN-fonttest-noto-medium-v2.pbl) | 6,357,312 B | `11-nmed2` | `b77c64b8a12b7587843e5b3c9714069eaea78799ea8b9b3d254e100397df96e3` |
+| 未来荧黑 Medium（Glow Sans SC Medium） | [`zh_CN-fonttest-glow-medium.pbl`](../../releases/download/v11-fonts/zh_CN-fonttest-glow-medium.pbl) | 5,904,248 B | `11-glowm` | `77cbea83bd30e1564f1f68dbc4c0c8998097816aad811b85ee59c0e5c3dedbe5` |
+| 资源圆体简体 Medium（Resource Han Rounded CN Medium） | [`zh_CN-fonttest-rhr-medium.pbl`](../../releases/download/v11-fonts/zh_CN-fonttest-rhr-medium.pbl) | 6,021,292 B | `11-rhrm` | `e649bdc46a9815026db0f65ba00d433943e3b77b60809c787de949283808a591` |
+
+Three SIL OFL 1.1 Heiti-family packs built to the same spec as v11 (955 translations, full 10,398-glyph coverage, valign-calibrated alignment with ≤0.5 px mixed-script center deviation), all in Medium weight. Download from [Releases](../../releases/tag/v11-fonts); checksums above.
+
+### 三款字体介绍 / About the three fonts
+
+- **思源黑体 Medium（Noto Sans SC Medium）**：Google 思源黑体家族，中性端正的经典黑体；Medium 字重比 Regular 笔画更实，小字号（13/16 px 档）可读性更好。The classic neutral gothic; Medium weight gives sturdier strokes than Regular and better legibility at small sizes.
+- **未来荧黑 Medium（Glow Sans SC Medium，welai/glow-sans v0.93）**：基于思源黑体改造的现代化黑体，字面略窄、笔画处理利落，观感更现代、更紧凑；在手表屏幕上显得干净清爽。A modernized derivative of Source Han Sans with a slightly narrower set and crisper stroke treatment — cleaner, more contemporary look on the watch screen.
+- **资源圆体简体 Medium（Resource Han Rounded CN v0.990）**：思源黑体的圆角化简体版本，笔画端点与转角圆润，观感柔和亲切；通知与列表场景显得更轻松友好。A rounded-corner derivative of Source Han Sans (Simplified Chinese build); rounded stroke ends make notifications and lists feel softer and friendlier.
+
+### 对照截图 / Screenshots
+
+三字体校准后横向对照（通知大字 28 档 / 通知小字 18·14 档 / 天气蓝色标签框 18 Bold 场景，2× 无损像素放大，直接解包 `.pbl` + 官方基础 `.pbf` 渲染）：
+
+![三字体横向对照](font-compare/glow-rhr-compare.png)
+
+Single-font notification scenes: 未来荧黑 [大字](font-compare/glow-medium-notif-large.png) / [小字](font-compare/glow-medium-notif-small.png) · 资源圆体 [大字](font-compare/rhr-medium-notif-large.png) / [小字](font-compare/rhr-medium-notif-small.png)。
+
+### 与官方版本（zh_CN_1）的区别 / Differences from the official zh_CN_1 pack
+
+- 官方包 **1,191,464 B**：只有 **3 份字体**（14 / 17 / 19 px），**无粗体**（粗体槽复用常规体），**无译文表**（字符串槽为空，是纯字体包），**9,172 个字形**（汉字 8,997，无假名、无拉丁）。
+- 本包：**11 份字体**（13 / 16 / 19 / 22 / 26 五档 × 粗细两套 + 18 号槽），**10,398 个字形**（汉字 9,597、假名 170、全角 98、标点符号 218、拉丁 95），含 **955 条完整译文**，界面中文由本包提供。
+- 官方字体为宋体风衬线体；本包三款均为**黑体家族**（思源 Medium / 未来荧黑 / 资源圆体），且做过**中数混排基线校准**（混排视觉中心偏差 ≤0.5 px，天气蓝色标签框严格垂直居中）。
+
+The official zh_CN_1 pack (1,191,464 B) ships only 3 fonts (14/17/19 px), no true bold (bold slots reuse the regular face), no translation catalog (the strings slot is empty — it is a font-only pack), and 9,172 glyphs (8,997 Hanzi, no kana, no Latin). Our packs ship 11 fonts (five sizes 13/16/19/22/26 px in both regular and true bold, plus the 18 px slot), 10,398 glyphs (9,597 Hanzi, 170 kana, 98 full-width, 218 punctuation, 95 Latin) and the full 955-string translation catalog. The official face is a serif (Song-style) design; ours are Heiti families with mixed-script baseline calibration.
+
+### 为什么比官方大？ / Why are they larger than the official pack?
+
+两边是同一种 `.pbf` 格式、**没有压缩差异**——19 px 档每字形字节成本官方 **52.1 B**、本包 **51.9 B**，基本相同。体积差来自乘法：**字形数 × 档位数 × 字重数**，再加译文表。官方把每一项都减了（字少 13%、只 3 档、无粗体、无译文），本包每一项都拉满，所以大。想要小可以减档去重，但代价是**大字号发软、无真粗体**——我们选择在 32 MB Flash 的新机型上把显示质量拉满。
+
+Both sides use the same uncompressed `.pbf` format — per-glyph cost at the 19 px size is 52.1 B (official) vs 51.9 B (ours), essentially identical. The size difference is multiplication: glyph count × sizes × weights, plus the translation catalog. The official pack trims every dimension (13% fewer glyphs, only 3 sizes, no bold, no translations); ours maxes every dimension. Slimming via size-dedup is possible, but the cost is soft-looking large text and no true bold — a trade-off we explicitly chose not to make for 32 MB Flash hardware.
+
+
 ## 安装与硬件兼容
 
 - **适用机型**：推荐 Pebble Time 2（Obelix）/ Pebble Round 2（Getafix）等配备 32 MB Flash 的新款机型。语言包体积约 **6.0 MiB（6.28 MB）**，Flash 空间较小的老款 Pebble 机型可能无法安装。
@@ -108,6 +155,8 @@ python3 scripts/verify_pbl.py dist/pebble-zh-CN-notosans-v11.pbl
   3. 安装后在语言设置里选择「简体中文」
 
 > 注：第三方表盘 / 应用自身的文字、手机推送的通知正文不在系统语言包范围内，任何语言包都无法翻译第三方应用文案（但本包的思源黑体字库可正常渲染其中的中文）。
+
+> **测试包安装说明**：三款字体测试包与正式版 v11 安装方式相同，但会覆盖彼此——同一时刻手表上只能装一个语言包；测试完请按需装回正式版。
 
 ## 源码与自行构建
 

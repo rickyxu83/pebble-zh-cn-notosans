@@ -137,6 +137,7 @@ def main() -> int:
     parser.add_argument("--pebbleos-dir", type=Path, default=None, help="Path to PebbleOS repo (for base Latin PBFs)")
     parser.add_argument("--out", type=Path, default=Path("preview-zh.png"), help="Output PNG path")
     parser.add_argument("--version", type=str, default="v11", help="Version label shown in header")
+    parser.add_argument("--subtitle", type=str, default=None, help="Override the subtitle line under the title")
     args = parser.parse_args()
 
     data = args.pbl.read_bytes()
@@ -217,7 +218,7 @@ def main() -> int:
     draw.text((pad_x, 22), f"Pebble 简体中文语言包（思源黑体 Noto Sans SC · {args.version}）", fill=title_col, font=title_font)
     draw.text(
         (pad_x, 54),
-        "11 个完整字体槽（常规 + 真粗体，2× 点阵像素无损渲染）· 基线与 PebbleOS 官方英文字体精确对齐",
+        args.subtitle if args.subtitle else "11 个完整字体槽（常规 + 真粗体，2× 点阵像素无损渲染）· 基线与 PebbleOS 官方英文字体精确对齐",
         fill=sub_col,
         font=sub_font,
     )
