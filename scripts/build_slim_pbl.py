@@ -130,7 +130,7 @@ def build_small_pbf(base_slot19: bytes) -> bytes:
 def build_mo_with_overrides(po_path: Path, version: str, name: str) -> bytes:
     """Compile MO from po/zh_CN.po with Project-Id-Version / Name header overrides."""
     src = po_path.read_text(encoding="utf-8")
-    old_v = '"Project-Id-Version: 11\\n"'
+    old_v = '"Project-Id-Version: 9\\n"'
     old_n = '"Name: 简体中文\\n"'
     assert old_v in src and old_n in src, "po header markers not found"
     src = src.replace(old_v, f'"Project-Id-Version: {version}\\n"', 1)

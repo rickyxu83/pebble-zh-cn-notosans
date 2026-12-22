@@ -2,6 +2,8 @@
 
 > 本文记录 `langpack-slim-middle` 试点包（Noto Sans SC Medium 中间档）与 `langpack-slim-matrix` 批量产物（三字体 × 中间/极致档），含完整对照表。
 
+> **v12 附注（2026-12-22）**：v12 起译文增至 967 条（新增 PebbleOS 4.42+ 词条 12 条），MO 上报版本改为官方 manifest zh_CN v9（防官方 App 自动替换，详见 README v12 说明），Name 按字体区分（简体中文 Noto / 荧黑 / 圆体）。字体槽位与下文记录逐字节一致，下文的切法、去重机制与校验结论均原样适用。
+
 ## 切法定义
 
 | 档位 | 原生保留 | 去重顶替 | 18px 槽（Slot 19） |

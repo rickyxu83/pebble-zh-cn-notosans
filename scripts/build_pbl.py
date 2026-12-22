@@ -7,12 +7,18 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
+import re
 import struct
 import subprocess
 import tempfile
 import time
+import urllib.request
 from pathlib import Path
+
+# 官方语言包 manifest（手机 App 自动更新判定来源）。见 po/zh_CN.po 头部注释。
+MANIFEST_URL = "https://github.com/coredevices/pebbleos-translations/releases/latest/download/manifest.json"
 
 PBPACK_TABLE_ENTRIES = 256
 PBPACK_DATA_START = 12 + PBPACK_TABLE_ENTRIES * 16
@@ -143,6 +149,54 @@ def _optimize_mo(mo_bytes: bytes) -> bytes:
     return bytes(out)
 
 
+def compile_po_with_overrides(po_path: Path, version: str | None, name: str | None) -> bytes:
+    """Compile MO from po, optionally overriding Project-Id-Version / Name headers."""
+    if version is None and name is None:
+        return compile_po_to_mo(po_path)
+    src = po_path.read_text(encoding="utf-8")
+    if version is not None:
+        src, n = re.subn(r'"Project-Id-Version: [^"]*\\n"',
+                         f'"Project-Id-Version: {version}\\\\n"', src, count=1)
+        if n != 1:
+            raise RuntimeError("po header: Project-Id-Version not found")
+    if name is not None:
+        src, n = re.subn(r'"Name: [^"]*\\n"', f'"Name: {name}\\\\n"', src, count=1)
+        if n != 1:
+            raise RuntimeError("po header: Name not found")
+    with tempfile.NamedTemporaryFile("w", suffix=".po", delete=False, encoding="utf-8") as tmp:
+        tmp.write(src)
+        tmp_path = Path(tmp.name)
+    try:
+        return compile_po_to_mo(tmp_path)
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+def check_manifest_version(version: str) -> None:
+    """Warn if the reported version diverges from the official manifest's zh_CN.
+
+    The official phone app auto-replaces installed translation packs whose
+    locale matches a published pack but whose version differs
+    (LanguagePackRepository.autoUpdate in coredevices/mobileapp).
+    """
+    try:
+        with urllib.request.urlopen(MANIFEST_URL, timeout=10) as resp:
+            manifest = json.load(resp)
+    except Exception as e:
+        print(f"  [warn] manifest check skipped: {e}")
+        return
+    published = next((l for l in manifest.get("languages", []) if l.get("locale") == "zh_CN"), None)
+    if published is None:
+        print("  [warn] manifest has no published zh_CN entry")
+        return
+    official = str(published.get("version"))
+    if official != version:
+        print(f"  [WARN] version mismatch: pack reports {version}, official manifest zh_CN={official}.")
+        print("         The official phone app will auto-replace this pack! Fix Project-Id-Version.")
+    else:
+        print(f"  Manifest check OK: pack version {version} == official zh_CN {official}")
+
+
 def compile_po_to_mo(po_path: Path) -> bytes:
     with tempfile.NamedTemporaryFile(suffix=".mo", delete=False) as tmp:
         mo_path = Path(tmp.name)
@@ -207,10 +261,19 @@ def main() -> int:
     src_group.add_argument("--fonts-dir", type=Path, help="Directory containing slot_02.pbf .. slot_19.pbf")
     parser.add_argument("--out", type=Path, required=True, help="Output .pbl file path")
     parser.add_argument("--timestamp", type=int, default=0, help="Header timestamp (default: 0, matching PebbleOS pbpack.py)")
+    parser.add_argument("--version", default=None, help="Override Project-Id-Version (default: keep po header)")
+    parser.add_argument("--name", default=None, help="Override MO Name header (<=30 bytes UTF-8)")
     parser.add_argument("--dump-fonts", type=Path, default=None, help="Optional dir to dump extracted slot_NN.pbf files")
     args = parser.parse_args()
 
-    mo_bytes = compile_po_to_mo(args.po)
+    if args.name is not None and len(args.name.encode("utf-8")) > 30:
+        parser.error("--name exceeds 30 bytes UTF-8")
+    mo_bytes = compile_po_with_overrides(args.po, args.version, args.name)
+    effective_version = args.version
+    if effective_version is None:
+        m = re.search(r'"Project-Id-Version: ([^"]*?)\\n"', args.po.read_text(encoding="utf-8"))
+        effective_version = m.group(1) if m else "?"
+    check_manifest_version(effective_version)
     if args.base_pbl is not None:
         font_slots = extract_font_slots_from_pbl(args.base_pbl)
     else:

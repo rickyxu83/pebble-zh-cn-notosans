@@ -1,8 +1,13 @@
 # Simplified Chinese translations for PebbleOS (Noto Sans SC language pack).
 # SPDX-License-Identifier: MIT
+# 内部版本 v12（2026-12）。注意：Project-Id-Version 故意跟随官方 manifest 的
+# zh_CN 版本号（当前 9），防止官方手机 App 把本包当作旧版自动替换掉
+# （App 的 LanguagePackRepository.autoUpdate 对 locale 匹配但版本不等的包执行
+# 删除+安装官方包。manifest: https://github.com/coredevices/pebbleos-translations
+# /releases/latest/download/manifest.json）。官方升版后需同步更新此处。
 msgid ""
 msgstr ""
-"Project-Id-Version: 11\n"
+"Project-Id-Version: 9\n"
 "Language: zh_CN\n"
 "Name: 简体中文\n"
 "MIME-Version: 1.0\n"
@@ -3007,6 +3012,44 @@ msgstr "明天早上"
 
 msgid "tomorrow night"
 msgstr "明晚"
+
+# PebbleOS 4.42+ 新增词条（对齐 pebbleos-translations pebbleos.pot，2026-12）
+
+msgid "Bigger & Bolder"
+msgstr "大号粗体"
+
+msgid "Huge"
+msgstr "超大"
+
+msgid "HRM Test"
+msgstr "心率测试"
+
+msgid "Sounds"
+msgstr "声音"
+
+msgid "Keep"
+msgstr "保留"
+
+msgid "Auto-delete"
+msgstr "自动删除"
+
+msgid "Awake"
+msgstr "清醒"
+
+msgid "Light"
+msgstr "浅睡"
+
+msgid "Deep"
+msgstr "深睡"
+
+msgid "Chat"
+msgstr "聊天"
+
+msgid "Touch Haptics"
+msgstr "触感震动"
+
+msgid "Hands-free Calls"
+msgstr "免提通话"
 
 msgid "tonight"
 msgstr "今晚"
